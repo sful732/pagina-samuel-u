@@ -1,0 +1,100 @@
+:root{
+  --A:#2fa66a; --M:#f08a24; --C:#3b82d6; --S:#7c5ce6; --ganadora:var(--C);
+  --tinta:#12303f; --suave:#5f7580; --linea:#d6e2e6; --fondo:#f2f7f8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;display:grid;place-items:center;padding:1.2rem;
+  color:var(--tinta);font-family:system-ui,"Segoe UI",sans-serif;line-height:1.5;overflow-x:hidden;
+  background:
+    linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px),
+    linear-gradient(135deg,#0d2b45,#14506b 55%,#1a6f6a);
+  background-size:32px 32px,32px 32px,100% 100%;
+}
+body::before,body::after{
+  content:"";position:fixed;width:340px;height:340px;border-radius:50%;
+  filter:blur(80px);opacity:.28;z-index:-1;
+}
+body::before{background:var(--M);top:-90px;left:-90px}
+body::after{background:var(--S);bottom:-90px;right:-90px}
+
+main{
+  position:relative;overflow:hidden;width:100%;max-width:680px;background:#fff;
+  border-radius:22px;padding:2.6rem 2.2rem 2.2rem;box-shadow:0 24px 60px rgba(0,0,0,.35);
+}
+main::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:8px;
+  background:linear-gradient(90deg,var(--A) 25%,var(--M) 25% 50%,var(--C) 50% 75%,var(--S) 75%);
+}
+.pantalla{animation:entra .35s ease}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+h1{font-size:clamp(2rem,6vw,2.9rem);line-height:1.05;margin:0 0 1rem;font-weight:800}
+h2{font-size:clamp(1.3rem,4vw,1.7rem);line-height:1.25;margin:.5rem 0 1.5rem;font-weight:700}
+h3{font-size:1rem;margin:1.8rem 0 .8rem}
+p{margin:0 0 1.4rem}
+.pequeno{font-size:.9rem;color:var(--suave);margin-bottom:.3rem}
+.nota{margin:1rem 0 0}
+[hidden]{display:none!important}
+
+/* Inicio */
+.carreras{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:1.6rem}
+.chip{
+  display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;font-weight:700;
+  background:var(--fondo);border-left:6px solid var(--c);border-radius:10px;
+}
+.chip span{font-size:1.6rem}
+
+/* Botones */
+button{font:inherit;cursor:pointer;border-radius:10px}
+button:focus-visible{outline:3px solid var(--C);outline-offset:2px}
+.principal{
+  border:0;color:#fff;font-weight:700;font-size:1.1rem;padding:.9rem 1.8rem;
+  background:linear-gradient(135deg,var(--C),var(--S));box-shadow:0 8px 20px rgba(60,100,200,.35);
+  transition:transform .15s,box-shadow .15s;
+}
+.principal:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(60,100,200,.45)}
+.secundario{background:none;border:1px solid var(--linea);color:var(--tinta);padding:.55rem 1.1rem;margin-top:1.6rem}
+.secundario:hover{border-color:var(--tinta)}
+
+/* Test */
+.barra{height:10px;background:var(--linea);border-radius:5px;overflow:hidden;margin-bottom:.8rem}
+#progreso{
+  height:100%;width:0;border-radius:5px;transition:width .3s;
+  background:linear-gradient(90deg,var(--A),var(--M),var(--C),var(--S));
+}
+#opciones{display:grid;gap:.55rem;counter-reset:op}
+.opcion{
+  display:flex;align-items:center;gap:.9rem;text-align:left;padding:.75rem 1rem;
+  background:#fff;color:var(--tinta);border:2px solid var(--linea);
+  transition:border-color .15s,background .15s,transform .15s;
+}
+.opcion::before{
+  counter-increment:op;content:counter(op);flex:none;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;font-weight:700;font-size:.9rem;background:var(--fondo);color:var(--suave);
+}
+.opcion:hover{border-color:var(--C);transform:translateX(4px)}
+.opcion.elegida{border-color:var(--C);background:#eaf2fc}
+.opcion.elegida::before{background:var(--C);color:#fff}
+
+/* Resultado */
+.insignia{
+  width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-size:3rem;
+  background:var(--ganadora);margin-bottom:1rem;box-shadow:0 10px 24px rgba(0,0,0,.2);
+}
+#ganadora{font-size:clamp(1.8rem,6vw,2.5rem);font-weight:800;color:var(--ganadora);margin-top:0}
+#descripcion{background:var(--fondo);border-left:5px solid var(--ganadora);border-radius:10px;padding:1rem 1.2rem}
+.fila{margin-bottom:1rem}
+.fila header{display:flex;justify-content:space-between;font-weight:700;margin-bottom:.3rem}
+.pista{height:14px;background:var(--fondo);border-radius:7px;overflow:hidden}
+.relleno{height:100%;width:0;border-radius:7px;transition:width .9s ease}
+
+@media (max-width:480px){
+  main{padding:2.2rem 1.2rem 1.4rem}
+  .carreras{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .pantalla{animation:none}
+  .relleno,#progreso,.opcion,.principal{transition:none}
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué ingeniería es para ti?</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <section id="inicio" class="pantalla">
+    <h1>¿Qué ingeniería es para ti?</h1>
+    <p>Responde 30 afirmaciones sobre tus gustos, tu forma de pensar y tus habilidades. Al final sabrás cuál de estas carreras encaja mejor contigo.</p>
+    <div class="carreras">
+      <div class="chip" style="--c:var(--A)"><span>🌿</span>Ambiental</div>
+      <div class="chip" style="--c:var(--M)"><span>⚙️</span>Mecánica</div>
+      <div class="chip" style="--c:var(--C)"><span>🏗️</span>Civil</div>
+      <div class="chip" style="--c:var(--S)"><span>💻</span>Sistemas</div>
+    </div>
+    <button id="empezar" class="principal">Empezar el test</button>
+    <p class="pequeno nota">Dura unos 5 minutos. No hay respuestas buenas ni malas.</p>
+  </section>
+
+  <section id="test" class="pantalla" hidden>
+    <div class="barra"><div id="progreso"></div></div>
+    <p id="contador" class="pequeno"></p>
+    <h2 id="pregunta"></h2>
+    <div id="opciones" role="group" aria-label="Qué tan de acuerdo estás"></div>
+    <button id="atras" class="secundario">Volver a la anterior</button>
+  </section>
+
+  <section id="resultado" class="pantalla" hidden>
+    <div id="insignia" class="insignia"></div>
+    <p class="pequeno">Tu carrera más afín es</p>
+    <h2 id="ganadora"></h2>
+    <p id="descripcion"></p>
+    <h3>Tu afinidad con cada carrera</h3>
+    <div id="barras"></div>
+    <button id="reiniciar" class="secundario">Hacer el test otra vez</button>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
